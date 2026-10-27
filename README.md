@@ -108,3 +108,13 @@ La siguiente captura muestra la estructura de las tablas documentada para el pro
 **Categoría:** Proyecto académico de bases de datos  
 **Área:** Diseño y gestión de bases de datos relacionales  
 **Motor de base de datos:** Microsoft SQL Server
+
+---
+
+## Autor
+
+**Mauricio Rodriguez**
+
+GitHub: [@MauriRodMal](https://github.com/MauriRodMal)
+
+Repositorio: [gestion-viajes-base-de-datos](https://github.com/MauriRodMal/gestion-viajes-base-de-datos)
