@@ -65,4 +65,46 @@ El siguiente diagrama representa las entidades principales, sus atributos, las r
 - **Modelado relacional:** definición de entidades y relaciones entre los datos.
 - **Integridad de los datos:** uso de claves primarias y restricciones.
 - **Validación de información:** aplicación de restricciones `CHECK` para controlar determinados valores y condiciones.
-- **Gestión de viajes:** procedimientos
+- **Gestión de viajes:** procedimientos almacenados para agregar y modificar viajes.
+- **Gestión de terminales:** operaciones para administrar la información de las terminales.
+- **Datos de prueba:** registros utilizados para comprobar la estructura y las operaciones de la base de datos.
+
+---
+
+## 🗄️ Implementación en SQL Server
+
+La estructura del modelo se implementa mediante un script SQL que define las tablas, sus relaciones, las restricciones y las operaciones de gestión correspondientes.
+
+La siguiente captura muestra la estructura de las tablas documentada para el proyecto.
+
+![Estructura de las tablas de la base de datos](./images/tablas-sql-server.PNG)
+
+---
+
+## 📂 Estructura del repositorio
+
+| Archivo o carpeta | Descripción |
+|---|---|
+| `ObligatorioDB v12.sql` | Script SQL de creación y carga de la base de datos. |
+| `DER Y RNE.drawio` | Diagrama editable del modelo de datos. |
+| `Obligatorio BDD - Tablas.docx` | Documentación de las tablas de la base de datos. |
+| `images/` | Imágenes utilizadas en este README. |
+
+> **Nota:** el script SQL elimina y recrea la base de datos `GestionViajes` si ya existe. Revisá su contenido antes de ejecutarlo, ya que podría eliminar datos previos.
+
+---
+
+## 📚 Conceptos aplicados
+
+- Diseño de bases de datos relacionales.
+- Definición de tablas y relaciones entre entidades.
+- Claves primarias e integridad de los datos.
+- Restricciones de validación.
+- Consultas y manipulación de datos mediante SQL.
+- Creación y utilización de procedimientos almacenados.
+
+---
+
+**Categoría:** Proyecto académico de bases de datos  
+**Área:** Diseño y gestión de bases de datos relacionales  
+**Motor de base de datos:** Microsoft SQL Server
