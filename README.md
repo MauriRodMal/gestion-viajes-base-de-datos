@@ -27,9 +27,9 @@ La solución utiliza **Microsoft SQL Server** y **Transact-SQL (T-SQL)** para de
 | Tecnología | Descripción |
 |---|---|
 | **Microsoft SQL Server** | Sistema de gestión de bases de datos relacionales. |
-| **Transact-SQL (T-SQL)** | Lenguaje utilizado para definir y manipular los datos, establecer restricciones y crear procedimientos almacenados. |
+| **Transact-SQL (T-SQL)** | Lenguaje utilizado para definir y manipular datos, establecer restricciones y crear procedimientos almacenados. |
 | **SQL Server Management Studio (SSMS)** | Herramienta para administrar la base de datos y ejecutar scripts SQL. |
-| **draw.io** | Herramienta para la elaboración y edición del diagrama de la base de datos. |
+| **draw.io** | Herramienta para elaborar y editar el diagrama de la base de datos. |
 
 ---
 
@@ -50,48 +50,19 @@ El modelo establece relaciones entre las compañías, los viajes y las terminale
 
 ---
 
+## 📊 Diagrama de la base de datos
+
+El siguiente diagrama representa las entidades principales, sus atributos, las relaciones y las restricciones no estructurales consideradas en el modelo.
+
+![Diagrama entidad-relación de la base de datos](./images/diagrama-bdd.PNG)
+
+[Ver o descargar el diagrama editable](./DER%20Y%20RNE.drawio).
+
+---
+
 ## ⚙️ Características principales
 
 - **Modelado relacional:** definición de entidades y relaciones entre los datos.
 - **Integridad de los datos:** uso de claves primarias y restricciones.
 - **Validación de información:** aplicación de restricciones `CHECK` para controlar determinados valores y condiciones.
-- **Gestión de viajes:** procedimientos almacenados para agregar y modificar viajes.
-- **Gestión de terminales:** operaciones para administrar la información de las terminales.
-- **Datos de prueba:** registros utilizados para comprobar la estructura y las operaciones de la base de datos.
-
----
-
-## 📊 Diagrama de la base de datos
-
-El repositorio incluye el diagrama editable del modelo de datos, que permite visualizar las entidades y sus relaciones.
-
-**Archivo:** [`DER Y RNE.drawio`](./DER%20Y%20RNE.drawio)
-
----
-
-## 📂 Estructura del repositorio
-
-| Archivo | Descripción |
-|---|---|
-| `ObligatorioDB v12.sql` | Script SQL para crear y cargar la base de datos, incluyendo las definiciones de tablas y operaciones asociadas. |
-| `DER Y RNE.drawio` | Diagrama editable de la base de datos. |
-| `Obligatorio BDD - Tablas.docx` | Documentación de las tablas de la base de datos. |
-
-> **Nota:** el script SQL elimina y recrea la base de datos `GestionViajes` si ya existe. Revisá su contenido antes de ejecutarlo, ya que podría eliminar datos previos.
-
----
-
-## 📚 Conceptos aplicados
-
-- Diseño de bases de datos relacionales.
-- Definición de tablas y relaciones entre entidades.
-- Claves primarias e integridad de los datos.
-- Restricciones de validación.
-- Consultas y manipulación de datos mediante SQL.
-- Creación y utilización de procedimientos almacenados.
-
----
-
-**Categoría:** Proyecto académico de bases de datos  
-**Área:** Diseño y gestión de bases de datos relacionales  
-**Motor de base de datos:** Microsoft SQL Server
+- **Gestión de viajes:** procedimientos
