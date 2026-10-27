@@ -244,7 +244,7 @@ BEGIN
 		return -3
 	end
 	
-	return 1 + IDENT_CURRENT('Viajes') 
+	RETURN CAST(SCOPE_IDENTITY() AS INT)
 END
 GO
 
