@@ -14,7 +14,7 @@ go
 USE GestionViajes
 go
 
-CREATE TABLE Compañias
+CREATE TABLE CompaÃ±ias
 (
 	Nombre VARCHAR(20) PRIMARY KEY,
 	Direccion VARCHAR(50) NOT NULL 
@@ -23,7 +23,7 @@ GO
 
 CREATE TABLE Telefonos
 (
-	NomCompania VARCHAR (20) FOREIGN KEY REFERENCES Compañias(Nombre),
+	NomCompania VARCHAR (20) FOREIGN KEY REFERENCES CompaÃ±ias(Nombre),
 	Telefono VARCHAR (9) CHECK (Telefono LIKE '[2][0-9][0-9][0-9][0-9][0-9][0-9][0-9]' OR Telefono LIKE'[0][9][0-9][0-9][0-9][0-9][0-9][0-9][0-9]'),
 	PRIMARY KEY(NomCompania, Telefono)
 )
@@ -54,7 +54,7 @@ GO
 CREATE TABLE Viajes
 (
 	idViaje INT IDENTITY PRIMARY KEY,
-	NomCompania VARCHAR(20) NOT NULL FOREIGN KEY REFERENCES compañias(Nombre),
+	NomCompania VARCHAR(20) NOT NULL FOREIGN KEY REFERENCES compaÃ±ias(Nombre),
 	CodTerminal CHAR(6) NOT NULL FOREIGN KEY REFERENCES Terminales(Codigo),
 	FechHorSalida DATETIME NOT NULL CHECK(FechHorSalida >= getdate()),
 	FechHorLlegada DATETIME NOT NULL,
@@ -67,14 +67,14 @@ GO
 
 -----------------------------------------------------------------------------------------------------------------------------------------------------------------
 
-INSERT Compañias Values('Mauricio sa','18 de julio 3690')
-INSERT Compañias Values('Fabian sa','ejido 4526')
-INSERT Compañias Values('Pedro sa','20 de febrero 6325')
-INSERT Compañias Values('Juana sa', 'maldonado 6653')
-insert into Compañias values('cot','Calle 1')
-insert into Compañias values('copsa','Calle 1')
-insert into Compañias values('turil','Calle 1')
-insert into Compañias values('cynsa','Calle 1')
+INSERT CompaÃ±ias Values('Mauricio sa','18 de julio 3690')
+INSERT CompaÃ±ias Values('Fabian sa','ejido 4526')
+INSERT CompaÃ±ias Values('Pedro sa','20 de febrero 6325')
+INSERT CompaÃ±ias Values('Juana sa', 'maldonado 6653')
+insert into CompaÃ±ias values('cot','Calle 1')
+insert into CompaÃ±ias values('copsa','Calle 1')
+insert into CompaÃ±ias values('turil','Calle 1')
+insert into CompaÃ±ias values('cynsa','Calle 1')
 
 INSERT Telefonos Values('Mauricio sa', '092079985')
 INSERT Telefonos Values('Mauricio sa', '096543256') 
@@ -198,7 +198,7 @@ begin
 		return -1
 	if (@variable < getdate()) 
 		return -2 
-	else if not exists ( select Nombre from Compañias where Nombre = @NomCompania)
+	else if not exists ( select Nombre from CompaÃ±ias where Nombre = @NomCompania)
 		return -3
 	else if not exists (select codigo from Terminales where Codigo= @codTerminal)
 		return -4
@@ -233,7 +233,7 @@ CREATE PROC AgregarViaje
 @Anden TINYINT
 AS
 BEGIN
-	if not exists (select * from Compañias where Nombre = @NomCompania)
+	if not exists (select * from CompaÃ±ias where Nombre = @NomCompania)
 	return -1
 	if not exists (select * from Terminales where Codigo = @CodTerminal)
 	return -2
@@ -256,7 +256,7 @@ BEGIN
 		Viajes.CodTerminal CodTerminal,
 		TerminalesInternacionales.Pais Pais,
 		TerminalesNacionales.Taxi ServicioTaxi,
-		Compañias.Nombre NombreCompania,
+		CompaÃ±ias.Nombre NombreCompania,
 		Viajes.FechHorSalida,
 		Viajes.FechHorLlegada,
 		Viajes.CantPasajeros,
@@ -266,7 +266,7 @@ BEGIN
 		Viajes
 		LEFT  JOIN TerminalesInternacionales ON TerminalesInternacionales.CodTermint = Viajes.CodTerminal
 		LEFT  JOIN TerminalesNacionales ON TerminalesNacionales.CodTermnac = Viajes.CodTerminal
-		INNER JOIN Compañias ON Compañias.Nombre = Viajes.NomCompania 
+		INNER JOIN CompaÃ±ias ON CompaÃ±ias.Nombre = Viajes.NomCompania 
 END
 GO
 
@@ -274,12 +274,12 @@ CREATE PROC ListadoTotalDeViajesXComp
 AS
 BEGIN
 	SELECT 
-	Compañias.Nombre,
+	CompaÃ±ias.Nombre,
 	COUNT(viajes.idViaje) CantViajes
 	FROM 
-		Compañias
-		LEFT JOIN Viajes ON Viajes.NomCompania = Compañias.Nombre
-	GROUP BY compañias.Nombre
+		CompaÃ±ias
+		LEFT JOIN Viajes ON Viajes.NomCompania = CompaÃ±ias.Nombre
+	GROUP BY compaÃ±ias.Nombre
 END
 GO
 
@@ -287,13 +287,13 @@ CREATE PROC ListadoViajesInterxComp
 AS
 BEGIN
 	SELECT 
-	compañias.Nombre,
+	compaÃ±ias.Nombre,
 	COUNT(viajes.idViaje) CantViajes
 	FROM 
 		Viajes
-		INNER JOIN Compañias ON compañias.Nombre=Viajes.NomCompania
+		INNER JOIN CompaÃ±ias ON compaÃ±ias.Nombre=Viajes.NomCompania
 		INNER JOIN TerminalesInternacionales ON TerminalesInternacionales.CodTermint=Viajes.CodTerminal
-	GROUP BY Compañias.Nombre
+	GROUP BY CompaÃ±ias.Nombre
 END
 GO
 -----------------------------------------------------------------------------------------------------------------------------
@@ -312,7 +312,7 @@ if (@aux = -1)
 else if (@aux = -2)
 	print 'El viaje ya se realizo anteriormente'
 else if (@aux = -3)
-	print 'No existe una compañía con el codigo ingresado'
+	print 'No existe una compaÃ±Ã­a con el codigo ingresado'
 else if (@aux = -4)
 	print 'No existe una terminal con el codigo ingresado'
 else if (@aux = -5)
@@ -337,7 +337,7 @@ go
 declare @aux int, @idviaje int
 exec @aux = AgregarViaje  'copsa','payriv', '16/10/2027 07:10 ', '23/10/2027 18:00', 24, 489, 17
 if (@aux = -1)
-	print 'No existe una compañia con ese nombre'
+	print 'No existe una compaÃ±ia con ese nombre'
 else if (@aux = -2)
 	print 'No existe una terminal con ese codigo'
 else if (@aux = -3)
@@ -345,10 +345,3 @@ else if (@aux = -3)
 else 
 	print 'Se agrego Viaje:'+  ltrim(@aux) +' correctamente!'
 go 
-
------------------------------------------------------------------------------------------------------------------------------------------
---MOSTRAR DATOS DESPUES DE LAS MODIFICACIONES Y ELIMINACION.
-exec ListadodeViajes
-exec ListadoTotalDeViajesXComp
-exec ListadoViajesInterXComp
-------------------------------------------------------------------------------------------------------------------------------------------
